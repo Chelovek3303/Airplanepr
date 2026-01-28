@@ -1,9 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlaneCont : MonoBehaviour
 {
+
+    [SerializeField] private TextMeshProUGUI speedText;
+    [SerializeField] private TextMeshProUGUI pitchText, altitudeText;
+    [SerializeField] private TextMeshProUGUI yawText;
+    [SerializeField] private TextMeshProUGUI rollText; 
+
+
     [Header("Speed Settings")]
     [SerializeField] private float minSpeed = 20f;
     [SerializeField] private float maxSpeed = 100f;
@@ -21,6 +30,7 @@ public class PlaneCont : MonoBehaviour
     [SerializeField] private float cameraFollowDistance = 10f;
     [SerializeField] private float cameraHeight = 3f;
     [SerializeField] private float cameraSmoothness = 5f;
+
 
     
     private Rigidbody rb;
@@ -41,7 +51,15 @@ public class PlaneCont : MonoBehaviour
     private void Update()
     {
         HandleInput();
-        
+        if (speedText != null)
+            speedText.text = $"<b>SPD:</b> {currentSpeed:F1} m/s ({currentSpeed * 3.6f:F1} km/h)";
+        Vector3 euler = transform.eulerAngles;
+        if (pitchText != null) pitchText.text = $"<b>PITCH:</b> {euler.x:F1}°";
+        if (altitudeText != null) altitudeText.text = $"<b>ALT:</b> {transform.position.y:F0}m";
+        if (yawText != null) yawText.text = $"<b>YAW:</b> {euler.y:F1}°";
+        if (rollText != null) rollText.text = $"<b>ROLL:</b> {euler.z:F1}°";
+
+
     }
 
     private void FixedUpdate()
